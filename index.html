@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+  <title>Traffic Rush: Neon Drive</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- MAIN MENU -->
+  <div id="screen-menu" class="screen active">
+    <div class="menu-bg">
+      <div class="neon-road"></div>
+      <div class="particles" id="particles"></div>
+    </div>
+    <div class="top-bar">
+      <button class="icon-btn" id="btn-settings">⚙️</button>
+      <div class="currency-bar">
+        <span class="coin">🪙 <span id="menu-coins">2,450</span></span>
+        <span class="gem">💎 <span id="menu-gems">120</span></span>
+        <button class="plus-btn">+</button>
+      </div>
+    </div>
+    <div class="logo-area">
+      <div class="logo-traffic">TRAFFIC</div>
+      <div class="logo-rush">RUSH</div>
+      <div class="logo-sub">NEON DRIVE</div>
+    </div>
+    <div class="menu-car-preview">
+      <div class="car-glow"></div>
+      <canvas id="menuCarCanvas" width="260" height="140"></canvas>
+    </div>
+    <div class="menu-buttons">
+      <button class="btn-play" id="btn-play">
+        <span>OYNA</span>
+        <span class="play-icon">▶</span>
+      </button>
+      <button class="btn-menu-item" id="btn-garage">
+        <span class="menu-icon">🚗</span> GARAJ <span class="arrow">›</span>
+      </button>
+      <button class="btn-menu-item" id="btn-missions">
+        <span class="menu-icon">📋</span> GÖREVLER <span class="arrow">›</span>
+      </button>
+      <button class="btn-menu-item" id="btn-leaderboard">
+        <span class="menu-icon">🏆</span> LİDERLİK TABLOSU <span class="arrow">›</span>
+      </button>
+    </div>
+    <div class="bottom-icons">
+      <div class="bot-icon active">
+        <div class="bot-icon-badge">1</div>
+        <div class="bot-icon-img">🎁</div>
+        <div class="bot-icon-label">GÜNLÜK ÖDÜL</div>
+      </div>
+      <div class="bot-icon">
+        <div class="bot-icon-img">🎡</div>
+        <div class="bot-icon-label">ÇARK</div>
+      </div>
+      <div class="bot-icon">
+        <div class="bot-icon-img">🏪</div>
+        <div class="bot-icon-label">MAĞAZA</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- GAME SCREEN -->
+  <div id="screen-game" class="screen">
+    <div class="game-hud">
+      <div class="hud-left">
+        <div class="hud-label">SKOR</div>
+        <div class="hud-score" id="hud-score">0</div>
+        <div class="hud-high-label">YÜKSEK SKOR</div>
+        <div class="hud-high" id="hud-high">12,580</div>
+      </div>
+      <div class="hud-right">
+        <div class="hud-speed" id="hud-speed">0</div>
+        <div class="hud-speed-label">KM/H</div>
+        <div class="hud-multiplier" id="hud-multiplier">x1.0</div>
+      </div>
+      <div class="hud-center">
+        <button class="hud-btn" id="btn-pause">⏸</button>
+      </div>
+    </div>
+    <canvas id="gameCanvas"></canvas>
+    <div class="game-controls">
+      <div class="nitro-bar-wrap">
+        <div class="nitro-label">⚡ NITRO</div>
+        <div class="nitro-bar-bg">
+          <div class="nitro-bar-fill" id="nitroBar"></div>
+        </div>
+      </div>
+    </div>
+    <div class="touch-left" id="touchLeft"></div>
+    <div class="touch-right" id="touchRight"></div>
+    <div id="near-miss-popup" class="near-miss-popup hidden">YAKIN GEÇİŞ! +100</div>
+    <!-- Pause overlay -->
+    <div id="pause-overlay" class="pause-overlay hidden">
+      <div class="pause-card">
+        <div class="pause-title">DURAKLATILDI</div>
+        <button class="btn-resume" id="btn-resume">DEVAM ET</button>
+        <button class="btn-menu-back" id="btn-menu-from-game">ANA MENÜ</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- GARAGE SCREEN -->
+  <div id="screen-garage" class="screen">
+    <div class="screen-header">
+      <button class="back-btn" id="btn-back-garage">← GARAJ</button>
+      <div class="currency-bar">
+        <span class="coin">🪙 <span id="garage-coins">2,450</span></span>
+        <span class="gem">💎 120</span>
+      </div>
+    </div>
+    <div class="garage-car-display">
+      <button class="car-nav left" id="garage-prev">‹</button>
+      <div class="garage-car-wrap">
+        <div class="selected-car-glow"></div>
+        <canvas id="garageCarCanvas" width="300" height="170"></canvas>
+        <div class="car-name" id="garage-car-name">PHANTOM X</div>
+        <div class="car-tier" id="garage-car-tier">EFSANEVÎ</div>
+      </div>
+      <button class="car-nav right" id="garage-next">›</button>
+    </div>
+    <div class="car-stats">
+      <div class="stat-row"><span>HIZ</span><div class="stat-bar-bg"><div class="stat-bar-fill" id="stat-speed" style="width:78%"></div></div><span id="stat-speed-val">7.8</span></div>
+      <div class="stat-row"><span>KONTROL</span><div class="stat-bar-bg"><div class="stat-bar-fill" id="stat-control" style="width:82%"></div></div><span id="stat-control-val">8.2</span></div>
+      <div class="stat-row"><span>NİTRO</span><div class="stat-bar-bg"><div class="stat-bar-fill" id="stat-nitro" style="width:91%"></div></div><span id="stat-nitro-val">9.1</span></div>
+    </div>
+    <div class="car-grid" id="carGrid"></div>
+    <button class="btn-upgrade" id="btn-upgrade">YÜKSELT ⬆</button>
+  </div>
+
+  <!-- MISSIONS SCREEN -->
+  <div id="screen-missions" class="screen">
+    <div class="screen-header">
+      <button class="back-btn" id="btn-back-missions">← GÖREVLER</button>
+    </div>
+    <div class="missions-list" id="missionsList"></div>
+    <div class="bottom-nav">
+      <div class="nav-item active" id="nav-missions"><span>📋</span><span>GÖREVLER</span></div>
+      <div class="nav-item" id="nav-garage-nav"><span>🚗</span><span>GARAJ</span></div>
+      <div class="nav-item" id="nav-play-nav"><span>🎮</span><span>OYNA</span></div>
+      <div class="nav-item" id="nav-shop-nav"><span>🏪</span><span>MAĞAZA</span></div>
+    </div>
+  </div>
+
+  <!-- GAME OVER SCREEN -->
+  <div id="screen-gameover" class="screen">
+    <div class="gameover-content">
+      <div class="gameover-title">OYUN BİTTİ!</div>
+      <div class="gameover-score-label">SKORUN</div>
+      <div class="gameover-score" id="go-score">5,820</div>
+      <div class="gameover-high-label">EN YÜKSEK SKOR</div>
+      <div class="gameover-high" id="go-high">12,580</div>
+      <div class="gameover-stats">
+        <div class="go-stat">
+          <div class="go-stat-label">TOPLAM COİN</div>
+          <div class="go-stat-val">🪙 <span id="go-coins">0</span></div>
+        </div>
+        <div class="go-stat">
+          <div class="go-stat-label">YAKIN GEÇİŞ</div>
+          <div class="go-stat-val">⚡ <span id="go-near">0</span></div>
+        </div>
+      </div>
+      <button class="btn-watch-ad" id="btn-watch-ad">
+        🎬 REKLAM İZLE &amp; DEVAM ET
+      </button>
+      <button class="btn-replay" id="btn-replay">
+        TEKRAR OYNA 🔄
+      </button>
+      <button class="btn-main-menu" id="btn-main-menu">
+        🏠 ANA MENÜ
+      </button>
+    </div>
+  </div>
+
+  <!-- LEADERBOARD SCREEN -->
+  <div id="screen-leaderboard" class="screen">
+    <div class="screen-header">
+      <button class="back-btn" id="btn-back-lb">← LİDERLİK TABLOSU</button>
+    </div>
+    <div class="lb-list" id="lbList"></div>
+  </div>
+
+  <!-- DAILY REWARD MODAL -->
+  <div id="modal-daily" class="modal-overlay hidden">
+    <div class="modal-card">
+      <div class="modal-title">GÜNLÜK ÖDÜL 🎁</div>
+      <div class="modal-reward">🪙 500 Coin</div>
+      <div class="modal-subtitle">Yarın tekrar gel!</div>
+      <button class="btn-modal-close" id="btn-daily-close">AL</button>
+    </div>
+  </div>
+
+  <script src="js/cars.js"></script>
+  <script src="js/game.js"></script>
+  <script src="js/ui.js"></script>
+</body>
+</html>
